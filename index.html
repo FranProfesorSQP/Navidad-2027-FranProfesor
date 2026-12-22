@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Navidad y Próspero 2027 | Santillana del Mar</title>
+    <link rel="stylesheet" href="felicitacion-navidad-2027/styles.css">
+    <!-- Fuentes elegantes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Contenedor para la nieve animada -->
+    <div class="snow-container" id="snow-container"></div>
+
+    <main class="card">
+        <header class="header">
+            <span class="badge">✨ Felices Fiestas ✨</span>
+            <h1 class="title">Feliz Navidad</h1>
+            <h2 class="subtitle">y próspero 2027</h2>
+            <p class="intro">
+                Que la magia de la Navidad y la ilusión del Nuevo Año perduren en nuestra clase del
+                <strong>IES LA ALBERICIA</strong> y guíe tu estudio durante todo el año 2027.
+            </p>
+        </header>
+
+        <section class="gallery">
+            <figure class="photo-card">
+                <img src="felicitacion-navidad-2027/img/cabalgata-santillana.jpg" alt="Cabalgata de Reyes de Santillana del Mar">
+                <figcaption>
+                    <h3>Cabalgata de Santillana del Mar</h3>
+                    <p>Tradición, luz y magia en las calles empedradas de la villa.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="photo-card">
+                <img src="felicitacion-navidad-2027/img/portal-belen.jpg" alt="Portal de Belén">
+                <figcaption>
+                    <h3>El Portal de Belén</h3>
+                    <p>Símbolo de paz, humildad y esperanza para este 2027.</p>
+                </figcaption>
+            </figure>
+        </section>
+
+        <footer class="footer">
+            <p class="message">
+                Te deseo salud, alegría y muchos momentos inolvidables junto a tus compañeros de clase.
+            </p>
+            <p class="signature">Con todo mi cariño, <br><span>FranProfesor</span></p>
+            <button id="toggle-snow" class="btn-snow">Pausar nieve ❄️</button>
+        </footer>
+    </main>
+
+    <script>
+        // Script sencillo para generar copos de nieve
+        const snowContainer = document.getElementById('snow-container');
+        const toggleBtn = document.getElementById('toggle-snow');
+        let snowActive = true;
+
+        function createSnowflake() {
+            if (!snowActive) return;
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.textContent = '❄';
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = Math.random() * 5 + 5 + 's';
+            snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+            snowflake.style.fontSize = Math.random() * 12 + 10 + 'px';
+            
+            snowContainer.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, 10000);
+        }
+
+        let snowInterval = setInterval(createSnowflake, 250);
+
+        toggleBtn.addEventListener('click', () => {
+            snowActive = !snowActive;
+            toggleBtn.textContent = snowActive ? 'Pausar nieve ❄️' : 'Activar nieve ❄️';
+            if (!snowActive) {
+                snowContainer.innerHTML = '';
+            }
+        });
+    </script>
+</body>
+</html>
